@@ -66,6 +66,22 @@ As part of the **Cognetix Technology Frontend / Web Development Internship (Task
 
 ---
 
+## 🏗️ Architecture & Interactive Flow
+
+```mermaid
+flowchart TD
+    User["User Browser"] --> HTML["index.html\n(Semantic Sections & Modals)"]
+    HTML --> CSS["style.css\n(Design Tokens, Grid, Glassmorphism)"]
+    HTML --> JS["script.js (ES6+ DOM Controller)"]
+    JS --> Bag["In-Memory Bag State\n(Pre-seeded Tote, INR Subtotal, Shipping Bar)"]
+    JS --> Filter["Category Filter Tabs\n(All / Carry / Drinkware / Home)"]
+    JS --> Modals["Quick-View & Journal Reader Modals\n(Escape-key close)"]
+    JS --> Calc["Habit Shift Calculator\n(Slider × 52 Weeks Estimate)"]
+    JS --> News["Newsletter Regex Validator\n+ Toast Feedback"]
+```
+
+---
+
 ## 📁 Project Directory Structure
 
 ```text
@@ -166,6 +182,29 @@ To publish this project live for free using GitHub Pages:
 5. Wait 1–2 minutes for GitHub Actions to build and deploy your site.
 6. Refresh the page to see your live URL:  
    `https://tejaswini-2006.github.io/Cognetix_ProductLandingPage/`
+
+---
+
+## 🔒 Security, Scalability & Feasibility
+
+- **Security:** Static client-side showcase with zero backend, database, payments, or secrets. Dynamic templates (`innerHTML`) read only from hardcoded internal `PRODUCTS_DATA` and `JOURNAL_DATA` objects; newsletter signup performs client-side regex validation only and does not transmit email addresses.
+- **Feasibility & Scalability:** Zero build step and zero runtime backend mean instant deployment to any CDN/GitHub Pages and virtually unlimited concurrent static viewers.
+
+---
+
+## 🔮 Future Scope
+
+- Persist shopping bag state in `localStorage` across page reloads.
+- Add product search, sorting, and checkout backend integration if evolving into a live storefront.
+- Connect the newsletter form to a real email subscription endpoint with double opt-in.
+
+---
+
+## 🤝 Contribution Guidelines
+
+1. Fork the repository and create a branch (`git checkout -b feature/your-feature`).
+2. Verify responsive breakpoints (360px, 768px, 1200px+), modal `Escape` dismissal, and `prefers-reduced-motion`.
+3. Open a pull request describing your changes.
 
 ---
 
